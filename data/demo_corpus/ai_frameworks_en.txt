@@ -1,0 +1,11 @@
+Title: Deep learning frameworks overview
+Keywords: artificial intelligence, machine learning, deep learning, frameworks, PyTorch, TensorFlow
+
+PyTorch is an open-source machine learning library developed by Meta AI. It is widely used by researchers for deep learning and computer vision.
+TensorFlow is a machine learning framework created by Google. Google released TensorFlow in 2015 as an open-source project.
+Keras is a deep learning library written by François Chollet. Keras is part of TensorFlow and provides a high-level API.
+OpenAI is an artificial intelligence research organization founded by Sam Altman, Elon Musk and Ilya Sutskever. OpenAI is headquartered in San Francisco.
+OpenAI developed ChatGPT, a chatbot based on large language models. Microsoft invested billions of dollars in OpenAI.
+Hugging Face is a company based in New York. Hugging Face developed the Transformers library, which uses PyTorch and TensorFlow.
+Yann LeCun is the chief AI scientist at Meta AI. Geoffrey Hinton worked for Google before he left the company in 2023.
+Many startups use PyTorch for machine learning research, while large companies often use TensorFlow in production systems.

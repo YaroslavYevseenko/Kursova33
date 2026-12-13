@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OntoBuilder — створення онтологій для СППР</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="На головну">
+    <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="9" r="4" fill="#2563eb"/><circle cx="24" cy="9" r="4" fill="#16a34a"/><circle cx="16" cy="24" r="4" fill="#d97706"/><path d="M8 9 L24 9 L16 24 Z" fill="none" stroke="#334155" stroke-width="1.6"/></svg>
+    <span>OntoBuilder</span>
+  </a>
+  <nav class="mainnav" aria-label="Головне меню">
+    <a href="#/home" data-nav="home">Головна</a>
+    <a href="#/new" data-nav="new">Нова онтологія</a>
+    <a href="#/ontologies" data-nav="ontologies">Мої онтології</a>
+    <a href="#/editor" data-nav="editor" id="nav-editor" hidden>Редактор</a>
+  </nav>
+  <div class="topbar-right">
+    <span id="provider-status" class="chip" title="Стан пошукового сервісу">…</span>
+    <a class="link-muted" href="/docs" target="_blank" rel="noopener">API</a>
+  </div>
+</header>
+
+<main id="app">
+  <!-- ================= ГОЛОВНА ================= -->
+  <section class="view" id="view-home" hidden>
+    <div class="hero">
+      <h1>Автоматичне створення онтологій з вебджерел</h1>
+      <p class="lead">Введіть ключове слово — система знайде вебсторінки, виділить індивіди, класифікує їх,
+        визначить відношення та сформує онтологію (RDF/OWL) для системи підтримки прийняття рішень.</p>
+      <form class="hero-search" id="home-form" autocomplete="off">
+        <input id="home-query" type="search" maxlength="300" placeholder="Наприклад: artificial intelligence companies" aria-label="Пошуковий запит">
+        <button class="btn primary" type="submit">Почати</button>
+      </form>
+      <ol class="steps-inline">
+        <li>Веб-пошук</li><li>Вибір джерел</li><li>Виявлення індивідів</li><li>Класифікація</li><li>Відношення</li><li>Онтологія</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Останні онтології</h2><a href="#/ontologies" class="link">Усі онтології →</a></div>
+      <div id="home-recent" class="recent-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= НОВА ОНТОЛОГІЯ ================= -->
+  <section class="view" id="view-new" hidden>
+    <div class="grid-new">
+      <div class="card">
+        <h2>Параметри пошуку</h2>
+        <form id="search-form" autocomplete="off" novalidate>
+          <label class="field">
+            <span>Ключове слово або пошуковий запит <b class="req">*</b></span>
+            <input id="q" type="search" maxlength="300" required placeholder="Наприклад: space exploration companies">
+            <small class="field-error" id="q-error" role="alert"></small>
+          </label>
+          <div class="row2">
+            <label class="field"><span>Пошуковий сервіс</span><select id="provider"></select></label>
+            <label class="field"><span>Кількість результатів</span>
+              <select id="num"><option>3</option><option>5</option><option selected>8</option><option>10</option><option>15</option><option>20</option></select></label>
+          </div>
+          <div class="row2">
+            <label class="field"><span>Мова результатів</span>
+              <select id="lang"><option value="">Автовизначення</option><option value="en">Англійська</option><option value="uk">Українська</option></select></label>
+            <label class="field"><span>Макс. індивідів</span><input id="max-ind" type="number" min="5" max="500" value="150"></label>
+          </div>
+          <label class="field"><span>Назва онтології (необов'язково)</span><input id="ont-name" maxlength="200" placeholder="За замовчуванням — пошуковий запит"></label>
+          <label class="field"><span>Виключити домени (через кому)</span><input id="exclude" maxlength="500" placeholder="pinterest.com, facebook.com"></label>
+          <label class="check"><input type="checkbox" id="assoc" checked> Додавати асоціативні зв'язки (співзгадування)</label>
+          <div id="test-mode-note" class="notice warn" hidden>
+            <b>ТЕСТОВИЙ РЕЖИМ.</b> Використовується локальний корпус текстів, а не справжній веб-пошук.
+            Результат буде позначено як тестовий.
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit" id="btn-search">Знайти джерела</button>
+            <button class="btn primary" type="button" id="btn-auto">Сформувати онтологію автоматично</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="results-card">
+        <div class="card-head">
+          <h2>Результати веб-пошуку</h2>
+          <div class="card-tools" id="results-tools" hidden>
+            <label class="check"><input type="checkbox" id="sel-all" checked> Обрати всі</label>
+            <button class="btn primary" id="btn-analyze-selected">Аналізувати обрані (<span id="sel-count">0</span>)</button>
+          </div>
+        </div>
+        <div id="results-empty" class="empty">Введіть запит і натисніть «Знайти джерела», щоб переглянути та обрати джерела для аналізу,
+          або одразу «Сформувати онтологію автоматично».</div>
+        <ul id="results" class="results"></ul>
+      </div>
+    </div>
+
+    <div class="card" id="job-card" hidden>
+      <div class="card-head">
+        <h2>Автоматичне формування онтології</h2>
+        <button class="btn small" id="btn-cancel">Скасувати</button>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="bar" id="job-bar"></div></div>
+      <div class="job-status"><span id="job-stage">Очікування…</span> <span id="job-pct" class="muted"></span></div>
+      <ol class="stage-list" id="job-stages"></ol>
+      <details class="job-log-wrap" open><summary>Журнал операції</summary><ul class="job-log" id="job-log"></ul></details>
+      <div id="job-result"></div>
+    </div>
+  </section>
+
+  <!-- ================= СПИСОК ОНТОЛОГІЙ ================= -->
+  <section class="view" id="view-ontologies" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>Збережені онтології</h2>
+        <div class="card-tools">
+          <input type="search" id="ont-filter" placeholder="Фільтр за назвою…" aria-label="Фільтр онтологій">
+          <button class="btn" id="btn-new-empty">Порожня онтологія</button>
+          <label class="btn" for="import-file">Імпорт RDF/OWL…</label>
+          <input type="file" id="import-file" accept=".owl,.rdf,.xml,.ttl,.jsonld,.json" hidden>
+        </div>
+      </div>
+      <table class="table" id="ont-table">
+        <thead><tr><th>Назва</th><th>Запит</th><th class="num">Класи</th><th class="num">Індивіди</th><th class="num">Відношення</th><th class="num">Джерела</th><th>Змінено</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="ont-empty" class="empty" hidden>Збережених онтологій ще немає. Створіть першу на вкладці «Нова онтологія».</div>
+    </div>
+  </section>
+
+  <!-- ================= РЕДАКТОР ================= -->
+  <section class="view view-editor" id="view-editor" hidden>
+    <div class="editor-head">
+      <div class="editor-title">
+        <input id="ed-name" class="title-input" maxlength="200" aria-label="Назва онтології">
+        <span id="ed-test-badge" class="chip warn" hidden>ТЕСТОВІ ДАНІ</span>
+        <textarea id="ed-desc" class="desc-input" rows="1" maxlength="2000" placeholder="Опис онтології (необов'язково)" aria-label="Опис онтології"></textarea>
+        <div class="muted small" id="ed-meta"></div>
+      </div>
+      <div class="editor-actions">
+        <span id="ed-saved" class="muted small"></span>
+        <button class="btn" id="btn-save" title="Зберегти назву та опис">Зберегти</button>
+        <button class="btn" id="btn-copy">Зберегти як…</button>
+        <button class="btn" id="btn-validate">Перевірити</button>
+        <div class="dropdown">
+          <button class="btn primary" id="btn-export" aria-haspopup="true">Експорт ▾</button>
+          <div class="dropdown-menu" id="export-menu" hidden>
+            <button data-fmt="owl">OWL (RDF/XML, .owl)</button>
+            <button data-fmt="rdf">RDF/XML (.rdf)</button>
+            <button data-fmt="ttl">Turtle (.ttl)</button>
+            <button data-fmt="jsonld">JSON-LD (.jsonld)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-grid">
+      <aside class="panel side">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="individuals">Індивіди <span class="count" id="cnt-ind">0</span></button>
+          <button class="tab" data-tab="classes">Класи <span class="count" id="cnt-cls">0</span></button>
+          <button class="tab" data-tab="relations">Відношення <span class="count" id="cnt-rel">0</span></button>
+          <button class="tab" data-tab="sources">Джерела <span class="count" id="cnt-src">0</span></button>
+        </div>
+        <div class="side-tools">
+          <input type="search" id="side-filter" placeholder="Пошук…" aria-label="Пошук у списку">
+          <button class="btn small primary" id="btn-add" title="Додати елемент">+ Додати</button>
+        </div>
+        <ul class="list" id="side-list"></ul>
+      </aside>
+
+      <div class="panel graph-panel">
+        <div class="graph-toolbar">
+          <input type="search" id="graph-search" placeholder="Знайти індивід на графі…" aria-label="Пошук індивіда на графі">
+          <select id="layout" aria-label="Розташування">
+            <option value="cose">Авто (силове)</option><option value="breadthfirst">Ієрархічне</option>
+            <option value="concentric">Концентричне</option><option value="circle">Коло</option><option value="grid">Сітка</option>
+          </select>
+          <label class="check small"><input type="checkbox" id="show-assoc" checked> Асоціативні</label>
+          <label class="check small"><input type="checkbox" id="show-classes"> Класи як вершини</label>
+          <label class="check small"><input type="checkbox" id="show-isolated" checked> Ізольовані</label>
+          <span class="spacer"></span>
+          <button class="btn small icon" id="zoom-in" title="Збільшити" aria-label="Збільшити">+</button>
+          <button class="btn small icon" id="zoom-out" title="Зменшити" aria-label="Зменшити">−</button>
+          <button class="btn small" id="zoom-fit" title="Вмістити все">Вмістити</button>
+        </div>
+        <div class="class-filter" id="class-filter" aria-label="Фільтр за класами"></div>
+        <div id="cy" aria-label="Граф онтології"></div>
+        <div class="graph-legend muted small">Стрілка — напрям відношення (суб'єкт → об'єкт). Пунктир — асоціативний зв'язок (співзгадування, не підтверджене відношення).</div>
+      </div>
+
+      <aside class="panel props" id="props">
+        <div class="empty">Оберіть вершину або ребро на графі чи елемент у списку, щоб переглянути та редагувати властивості.</div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 id="modal-title"></h3>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="/static/vendor/cytoscape.min.js"></script>
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

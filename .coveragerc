@@ -1,0 +1,11 @@
+# AUD-022: вимірювання покриття бекенду (pytest --cov). Фронтенд-JS цим інструментом не вимірюється.
+[run]
+source = app
+branch = True
+omit =
+    app/__main__.py
+
+[report]
+show_missing = False
+skip_covered = False
+precision = 1

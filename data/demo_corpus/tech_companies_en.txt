@@ -1,0 +1,11 @@
+Title: Major technology companies and their founders
+Keywords: technology companies, Microsoft, Google, Apple, founders, artificial intelligence
+
+Microsoft is an American technology company headquartered in Redmond, Washington. Microsoft was founded by Bill Gates and Paul Allen in 1975.
+Satya Nadella is the CEO of Microsoft. Microsoft developed Windows, an operating system used on most personal computers.
+In 2016 Microsoft acquired LinkedIn. GitHub was acquired by Microsoft in 2018.
+Google was founded by Larry Page and Sergey Brin while they were students at Stanford University. Google is headquartered in Mountain View, California.
+Sundar Pichai is the CEO of Google. DeepMind, a research laboratory based in London, was acquired by Google in 2014.
+Apple was founded by Steve Jobs, Steve Wozniak and Ronald Wayne. Apple is headquartered in Cupertino, California.
+Apple developed the iPhone, a smartphone that was introduced in 2007. Tim Cook is the CEO of Apple.
+Artificial intelligence and machine learning are now used by Microsoft, Google and Apple in many products.

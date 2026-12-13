@@ -1,0 +1,9 @@
+Title: Ontologies for decision support systems
+Keywords: ontology, decision support system, knowledge representation, OWL, RDF, Protégé
+
+An ontology is a formal representation of knowledge in a domain. Ontologies are widely used in decision support systems to structure domain knowledge.
+The Web Ontology Language (OWL) is a standard developed by the World Wide Web Consortium. OWL is based on the Resource Description Framework (RDF).
+Protégé is an open-source ontology editor developed by Stanford University. Protégé supports OWL and is used by researchers around the world.
+Tim Berners-Lee is the director of the World Wide Web Consortium. The World Wide Web Consortium is based in Cambridge, Massachusetts.
+Decision support systems use knowledge representation and ontology reasoning to support decision making in medicine, economics and engineering.
+RDFLib is a Python library for working with RDF. RDFLib supports RDF/XML and Turtle formats.

@@ -1,0 +1,33 @@
+# Віртуальне середовище
+.venv/
+venv/
+
+# Кеші Python та інструментів
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Секрети та локальні налаштування (шаблон — .env.example)
+.env
+.env.*
+!.env.example
+
+# Локальні дані користувача та журнали
+data/*.db
+data/*.db-*
+data/logs/
+*.log
+
+# Тимчасові файли тестів
+tests/.tmp/
+test-results/
+playwright-report/
+
+# Службові файли IDE та ОС
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
